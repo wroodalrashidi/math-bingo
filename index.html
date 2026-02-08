@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <style>
+      body {
+        font-family: sans-serif;
+        background-color: rgb(33, 32, 32);
+        margin-right: 100px;
+        margin-left: 50px;
+      }
+
+      .scene {
+        display: inline-block;
+        width: 250px;
+        height: 200px;
+        margin: 5px 5px;
+        align-content: center;
+        justify-content: center;
+        text-align: center;
+        margin-right: 30px;
+      }
+
+      .card {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        cursor: pointer;
+        transform-style: preserve-3d;
+        transform-origin: center right;
+        transition: transform 1s;
+        display: block;
+        text-align: center;
+      }
+
+      .card.is-flipped {
+        transform: translateX(0%) rotateY(-180deg);
+      }
+
+      .card__face {
+        display: inline-block;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        line-height: 65px;
+        color: white;
+        font-weight: bold;
+        font-size: 50px;
+        backface-visibility: hidden;
+        text-align: center;
+      }
+
+      .card__face--front {
+        background: rgb(32, 118, 211);
+      }
+
+      .card__face--back {
+        background: rgb(1, 37, 77);
+        transform: rotateY(180deg);
+        font-size: 35px;
+        color: white;
+        align-content: center;
+        justify-content: center;
+        text-align: center;
+      }
+
+      h1 {
+        align-content: center;
+        justify-content: center;
+        text-align: center;
+        color: whitesmoke;
+        font-size: 100px;
+      }
+
+      #number {
+        font-size: 70px;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 100px;
+        padding-bottom: 40px;
+        color: white;
+        margin: 4px 2px;
+      }
+      button {
+        background-color: #616060; /* Green */
+        border: none;
+        color: rgb(253, 253, 253);
+        padding: 12px 28px;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+        font-size: 20px;
+        margin: 4px 4px;
+        margin-left: 44.5%;
+        border-radius: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>CPES MATH BINGO</h1>
+    <div>
+      <button onclick="generateNumber()">Generate Number</button>
+      <div id="number"></div>
+    </div>
+
+    <!-- 1 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">1</div>
+        <div class="card__face card__face--back">3*11</div>
+      </div>
+    </div>
+    <!-- 2 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">2</div>
+        <div class="card__face card__face--back">Value of pi?</div>
+      </div>
+    </div>
+    <!-- 3 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">3</div>
+        <div class="card__face card__face--back">
+          Solution to the equation 3x + 2x = 7?
+        </div>
+      </div>
+    </div>
+    <!-- 4 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">4</div>
+        <div class="card__face card__face--back">Smallest prime number</div>
+      </div>
+    </div>
+    <!-- 5 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">5</div>
+        <div class="card__face card__face--back">24 ÷ (2*1.5)</div>
+      </div>
+    </div>
+    <!-- 6 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">6</div>
+        <div class="card__face card__face--back">9 x 8 - 7²</div>
+      </div>
+    </div>
+    <!-- 7 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">7</div>
+        <div class="card__face card__face--back">
+          f(x) =11 x^2 - 4x, whats f’’(x)?
+        </div>
+      </div>
+    </div>
+    <!-- 8 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">8</div>
+        <div class="card__face card__face--back">3^3</div>
+      </div>
+    </div>
+    <!-- 9 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">9</div>
+        <div class="card__face card__face--back">2*2*2*2</div>
+      </div>
+    </div>
+    <!-- 10 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">10</div>
+        <div class="card__face card__face--back">
+          Limit as x approaches 1 of (e^x - x)
+        </div>
+      </div>
+    </div>
+    <!-- 11 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">11</div>
+        <div class="card__face card__face--back">5^3</div>
+      </div>
+    </div>
+    <!-- 12 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">12</div>
+        <div class="card__face card__face--back">5x + 5x = 470</div>
+      </div>
+    </div>
+    <!-- 13 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">13</div>
+        <div class="card__face card__face--back">25x-1000 = 0</div>
+      </div>
+    </div>
+    <!-- 14 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">14</div>
+        <div class="card__face card__face--back">(√16)+(150/5)</div>
+      </div>
+    </div>
+    <!-- 15 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">15</div>
+        <div class="card__face card__face--back">d/dx (sin x)</div>
+      </div>
+    </div>
+    <!-- 16 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">16</div>
+        <div class="card__face card__face--back">√81</div>
+      </div>
+    </div>
+    <!-- 17 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">17</div>
+        <div class="card__face card__face--back">10^1</div>
+      </div>
+    </div>
+    <!-- 18 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">18</div>
+        <div class="card__face card__face--back">d/dx ln(x)</div>
+      </div>
+    </div>
+    <!-- 19 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">19</div>
+        <div class="card__face card__face--back">5x - 5y = 5</div>
+      </div>
+    </div>
+    <!-- 20 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">20</div>
+        <div class="card__face card__face--back">74/2</div>
+      </div>
+    </div>
+    <!-- 21 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">21</div>
+        <div class="card__face card__face--back">4*4*4</div>
+      </div>
+    </div>
+    <!-- 22 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">22</div>
+        <div class="card__face card__face--back">e^0</div>
+      </div>
+    </div>
+    <!-- 23 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">23</div>
+        <div class="card__face card__face--back">∫[0,1] x^2 dx</div>
+      </div>
+    </div>
+    <!-- 24 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">24</div>
+        <div class="card__face card__face--back">10% of 250</div>
+      </div>
+    </div>
+    <!-- 25 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">25</div>
+        <div class="card__face card__face--back">√9</div>
+      </div>
+    </div>
+    <!-- 26 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">26</div>
+        <div class="card__face card__face--back">42 ÷ (2*3)</div>
+      </div>
+    </div>
+    <!-- 27 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">27</div>
+        <div class="card__face card__face--back">3!</div>
+      </div>
+    </div>
+    <!-- 28 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">28</div>
+        <div class="card__face card__face--back">500 ÷ (2*2.5)</div>
+      </div>
+    </div>
+    <!-- 29 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">29</div>
+        <div class="card__face card__face--back">7^2</div>
+      </div>
+    </div>
+    <!-- 30 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">30</div>
+        <div class="card__face card__face--back">6*8-5?</div>
+      </div>
+    </div>
+    <!-- 31 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">31</div>
+        <div class="card__face card__face--back">(9 + 3)*2</div>
+      </div>
+    </div>
+    <!-- 32 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">32</div>
+        <div class="card__face card__face--back">
+          limit as x approaches 1 of (e^x -1 - x)
+        </div>
+      </div>
+    </div>
+    <!-- 33 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">33</div>
+        <div class="card__face card__face--back">3x + 2 =14</div>
+      </div>
+    </div>
+    <!-- 34 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">34</div>
+        <div class="card__face card__face--back">√25</div>
+      </div>
+    </div>
+    <!-- 35 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">35</div>
+        <div class="card__face card__face--back">d/dx (14x)</div>
+      </div>
+    </div>
+    <!-- 36 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">36</div>
+        <div class="card__face card__face--back">
+          f(x) = 3x^2, what is f'(2)?
+        </div>
+      </div>
+    </div>
+    <!-- 37 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">37</div>
+        <div class="card__face card__face--back">9*5</div>
+      </div>
+    </div>
+    <!-- 38 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">38</div>
+        <div class="card__face card__face--back">2^5</div>
+      </div>
+    </div>
+    <!-- 39 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">39</div>
+        <div class="card__face card__face--back">5!</div>
+      </div>
+    </div>
+    <!-- 40 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">40</div>
+        <div class="card__face card__face--back">
+          Value of e (to two decimal places)
+        </div>
+      </div>
+    </div>
+    <!-- 41 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">41</div>
+        <div class="card__face card__face--back">
+          limit of (3x + 2) as x approaches 5
+        </div>
+      </div>
+    </div>
+    <!-- 42 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">42</div>
+        <div class="card__face card__face--back">25 + (4*3) - 8</div>
+      </div>
+    </div>
+    <!-- 43 -->
+    <div class="scene scene--card">
+      <div class="card">
+        <div class="card__face card__face--front">43</div>
+        <div class="card__face card__face--back">|- 8 |</div>
+      </div>
+    </div>
+  </body>
+  <script>
+    var cards = document.querySelectorAll(".card");
+
+    [...cards].forEach((card) => {
+      card.addEventListener("click", function () {
+        card.classList.toggle("is-flipped");
+      });
+    });
+
+    // Create an array of numbers from 1 to 43
+    var numbers = Array.from(Array(43), (_, i) => i + 1);
+
+    // Function to generate a random number and remove it from the array
+    function generateNumber() {
+      // Generate a random index
+      var index = Math.floor(Math.random() * numbers.length);
+
+      // Get the number at the random index
+      var number = numbers[index];
+
+      // Display the number
+      document.getElementById("number").textContent = number;
+
+      // Remove the number from the array
+      numbers.splice(index, 1);
+    }
+  </script>
+</html>
